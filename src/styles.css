@@ -1,0 +1,14 @@
+:root {
+  --bg: #090b10;
+  --panel: #11151d;
+  --panel-2: #171c27;
+  --line: rgba(255, 255, 255, 0.08);
+  --text: #e8ecf4;
+  --muted: #8b95a7;
+  --flash: #ffb020;
+  --flash-2: #ff5a3c;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
