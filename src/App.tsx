@@ -1,7 +1,37 @@
+import { lazy, Suspense, useEffect } from 'react'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { Footer } from './components/Footer'
+import { MoodFilter } from './components/MoodFilter'
+import { RegionSwitch, TopBar } from './components/TopBar'
+import { applyTheme, themeStore } from './lib/prefs'
+import CategoryPage from './pages/Category'
+import Home from './pages/Home'
+import Search from './pages/Search'
+
+const NotFound = lazy(() => import('./pages/NotFound'))
+
 export default function App() {
+  const theme = themeStore.use()
+  useEffect(() => applyTheme(theme), [theme])
+
   return (
-    <main className="wrap">
-      <h1>NewsFlash</h1>
-    </main>
-  );
+    <BrowserRouter>
+      <TopBar />
+      <main className="wrap">
+        <div className="filterbar">
+          <RegionSwitch />
+          <MoodFilter />
+        </div>
+        <Suspense fallback={null}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/c/:id" element={<CategoryPage />} />
+            <Route path="/search" element={<Search />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
+      </main>
+      <Footer />
+    </BrowserRouter>
+  )
 }
