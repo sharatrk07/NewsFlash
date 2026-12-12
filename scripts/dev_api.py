@@ -1,7 +1,7 @@
 """Run the API on your computer: python3 scripts/dev_api.py  (the Vite dev server proxies /api to it)."""
 import os
 import sys
-from http.server import ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -15,7 +15,15 @@ for name in (".env.local", ".env"):  # a tiny .env reader so no extra package is
                 key, value = line.split("=", 1)
                 os.environ.setdefault(key.strip(), value.strip().strip("\"'"))
 
-from _lib.http import Handler  # noqa: E402
+from _lib.http import respond  # noqa: E402
+
+
+class Handler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        respond(self)
+
+    def log_message(self, *args):
+        pass
 
 if __name__ == "__main__":
     port = int(os.environ.get("API_PORT", "8787"))
