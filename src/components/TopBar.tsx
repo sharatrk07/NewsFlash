@@ -2,10 +2,12 @@ import { useEffect, useRef, useState } from 'react'
 import { NavLink, useNavigate, useSearchParams } from 'react-router-dom'
 import { CATEGORIES } from '../lib/categories'
 import { regionStore, themeStore } from '../lib/prefs'
-import { BoltIcon, MoonIcon, SearchIcon, SparkIcon, SunIcon } from './Icons'
+import { savedStore } from '../lib/saved'
+import { BookmarkIcon, BoltIcon, MoonIcon, SearchIcon, SparkIcon, SunIcon } from './Icons'
 
 export function TopBar() {
   const theme = themeStore.use()
+  const savedCount = savedStore.use().length
   const navigate = useNavigate()
   const [params] = useSearchParams()
   const [text, setText] = useState(params.get('q') ?? '')
@@ -47,6 +49,9 @@ export function TopBar() {
           <input ref={input} value={text} onChange={(e) => setText(e.target.value)} placeholder="Search news" aria-label="Search news" maxLength={80} />
           <kbd>/</kbd>
         </form>
+        <NavLink to="/saved" className="btn savedbtn" aria-label={`Saved stories (${savedCount})`}>
+          <BookmarkIcon /> Saved {savedCount > 0 && <em>{savedCount}</em>}
+        </NavLink>
         <button className="ib" onClick={() => themeStore.set(theme === 'dark' ? 'light' : 'dark')} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}>
           {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
         </button>

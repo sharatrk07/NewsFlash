@@ -2,8 +2,11 @@ import { useState } from 'react'
 import { categoryLabel } from '../lib/categories'
 import { timeAgo } from '../lib/format'
 import type { Article } from '../types'
+import { drawer } from '../lib/ui'
 import { ClockIcon, ExternalIcon } from './Icons'
 import { MoodChip } from './MoodChip'
+import { SaveButton } from './SaveButton'
+import { ShareMenu } from './ShareMenu'
 
 export function Thumb({ article, className = 'thumb' }: { article: Article; className?: string }) {
   const [broken, setBroken] = useState(false)
@@ -30,9 +33,12 @@ export function StoryCard({ article }: { article: Article }) {
           {article.readMinutes && <> · <ClockIcon className="mini" /> {article.readMinutes} min read</>}
         </div>
         <div className="actions">
+          <button className="btn sm primary" onClick={() => drawer.open(article)}>⚡ Flash summary</button>
           <a className="btn sm" href={article.url} target="_blank" rel="noopener noreferrer">
             Full story <ExternalIcon />
           </a>
+          <ShareMenu article={article} />
+          <SaveButton article={article} />
         </div>
       </div>
     </article>

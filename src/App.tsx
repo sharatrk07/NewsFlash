@@ -7,6 +7,8 @@ import { applyTheme, themeStore } from './lib/prefs'
 import CategoryPage from './pages/Category'
 import Home from './pages/Home'
 import Search from './pages/Search'
+import Saved from './pages/Saved'
+import { SummaryDrawer } from './components/SummaryDrawer'
 
 const NotFound = lazy(() => import('./pages/NotFound'))
 
@@ -27,11 +29,13 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/c/:id" element={<CategoryPage />} />
             <Route path="/search" element={<Search />} />
+            <Route path="/saved" element={<Saved />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
       </main>
       <Footer />
+      <SummaryDrawer />
     </BrowserRouter>
   )
 }
