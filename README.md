@@ -4,6 +4,8 @@ News with a mood. NewsFlash shows today's headlines, gives each story a short **
 
 It started as a plain news-category project (React plus a Flask summarizer on my machine) and was rebuilt as a single deployable app with a TypeScript front end and a lightweight Python API.
 
+**Live demo: https://news-flash-sharatrk07s-projects.vercel.app**
+
 ![Front page](docs/home.png)
 
 ## What it does
